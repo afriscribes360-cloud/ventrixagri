@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="googlea57088ee58c3fb1e" />
+    <title>AgriPal Chatbot by Ventrix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-emerald: #00ff9d;
+            --neon-emerald-dark: #00cc7a;
+            --cyber-gold: #ffd700;
+            --cyber-gold-dark: #ccac00;
+            --plasma-blue: #00b7eb;
+            --dark-space: #0a0a1a;
+            --light-holo: #e6f3ff;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', 'Segoe UI', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+        body {
+            background: linear-gradient(180deg, var(--dark-space) 0%, #1a3c5e 100%);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: transparent;
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-shadow: 0 0 10px var(--neon-emerald);
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--cyber-gold);
+            box-shadow: 0 0 15px var(--neon-emerald);
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            color: var(--neon-emerald);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a0a1a"/><path d="M0,0 L100,100" stroke="%23ffd700" stroke-width="3" opacity="0.5"/><path d="M100,0 L0,100" stroke="%23ffd700" stroke-width="3" opacity="0.5"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,255,157,0.2) 0%, transparent 70%);
+            animation: glow 5s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px var(--neon-emerald);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--light-holo);
+        }
+
+        .highlight {
+            color: var(--cyber-gold);
+            font-weight: bold;
+        }
+
+        .cta-button {
+            background: var(--neon-emerald);
+            color: var(--dark-space);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid var(--cyber-gold);
+            box-shadow: 0 0 20px var(--neon-emerald);
+        }
+
+        .cta-button:hover {
+            background: var(--neon-emerald-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--neon-emerald);
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            text-align: center;
+            padding: 60px 0;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .chatbot-section h2 {
+            color: var(--neon-emerald);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon-emerald);
+        }
+
+        .chatbot-button {
+            background: var(--plasma-blue);
+            color: var(--white);
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: 2px solid var(--cyber-gold);
+            box-shadow: 0 0 20px var(--plasma-blue);
+        }
+
+        .chatbot-button:hover {
+            background: var(--neon-emerald);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--neon-emerald);
+        }
+
+        .chatbot-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Social Section */
+        .social {
+            padding: 60px 0;
+            background: transparent;
+            text-align: center;
+        }
+
+        .social h2 {
+            color: var(--neon-emerald);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon-emerald);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: transparent;
+            color: var(--cyber-gold);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            text-decoration: none;
+            border: 2px solid var(--neon-emerald);
+            transition: all 0.3s;
+            box-shadow: 0 0 15px var(--neon-emerald);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+            background: var(--neon-emerald);
+            color: var(--dark-space);
+            box-shadow: 0 0 25px var(--neon-emerald);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-space);
+            color: var(--light-holo);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--neon-emerald);
+        }
+
+        .footer-logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--cyber-gold);
+            box-shadow: 0 0 15px var(--neon-emerald);
+            animation: pulse 2s infinite;
+        }
+
+        .tagline {
+            font-style: italic;
+            margin: 15px 0;
+            color: var(--neon-emerald);
+            text-shadow: 0 0 5px var(--neon-emerald);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            color: var(--light-holo);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .social-icons {
+                gap: 20px;
+            }
+
+            .social-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .footer-logo img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="https://pbs.twimg.com/profile_images/1955590960529756160/-oBC9R4U.jpg" alt="AgriPal Logo">
+                <h1>AgriPal by Ventrix</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Connect with <span class="highlight">AgriPal</span> 2.5</h2>
+            <p>Engage with our quantum AI chatbot, adapting to your browser's language for stellar farming insights.</p>
+            <a href="#chatbot" class="cta-button">Empowering Farmers</a>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot-section" id="chatbot">
+        <div class="container">
+            <h2>Interface with AgriPal</h2>
+            <p>Access hyper-intelligent farming guidance in your browser's default language.</p>
+            <a href="https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/09/02/07/20250902070708-32SJJKDJ.json" 
+               class="chatbot-button" target="_blank">
+                <i class="fas fa-comments chatbot-icon"></i> Activate AgriPal
+            </a>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section class="social">
+        <div class="container">
+            <h2>Sync with Our Network</h2>
+            <p>Share your feedback and join our interstellar farming community.</p>
+            <div class="social-icons">
+                <a href="https://t.me/ventrixtechnology" class="social-icon">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://x.com/ventrixtech?t=KRPeuAN3PZd3a-HHdwROSw&s=09" class="social-icon">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://t.me/+rH-Pt3NlDGA1OWJk" class="social-icon">
+                    <i class="fas fa-comments"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="https://pbs.twimg.com/profile_images/1955590960529756160/-oBC9R4U.jpg" alt="AgriPal Logo">
+            </div>
+            <p class="tagline">Powered by Ventrix. Technology Beyond Borders.</p>
+            <p class="copyright">&copy; 2025 Ventrix Technology. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Script -->
+    <script>
+        // Initialize chatbot configuration
+        window.chtlConfig = { chatbotId: "3759241548" };
+    </script>
+    <script async data-id="3759241548" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
+</body>
+</html>
